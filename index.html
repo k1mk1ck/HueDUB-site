@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бойцовский клуб — эксклюзив от HueDUB</title>
+<style>
+  /* --- 1. ЦВЕТОВЫЕ ПЕРЕМЕННЫЕ (ДЛЯ ТЕМЫ) --- */
+  :root {
+    --bg: #14161a;
+    --card-bg: #1c1f25;
+    --text: #e8e8e8;
+    --text-muted: #9aa4b2;
+    --border: #2a2e35;
+    --input-bg: #14161a;
+    --hero-tagline: #ccc;
+    --body-overlay: rgba(20, 22, 26, 0.85); 
+    --star-color: #f5c518;
+  }
+
+  body.light-theme {
+    --bg: #f4f4f9;
+    --card-bg: #ffffff;
+    --text: #1a1a1a;
+    --text-muted: #555555;
+    --border: #dddddd;
+    --input-bg: #ffffff;
+    --hero-tagline: #444;
+    --body-overlay: rgba(244, 244, 249, 0.85); 
+  }
+
+  /* --- БАЗОВЫЕ СТИЛИ --- */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+    background-image: linear-gradient(var(--body-overlay), var(--body-overlay)), url('background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-color: var(--bg);
+  }
+  
+  .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+  /* --- БАННЕР --- */
+  .hero {
+    position: relative;
+    background-image: url('banner.jpg');
+    background-size: cover;
+    background-position: center top;
+    border-radius: 12px;
+    margin-top: 20px;
+    padding: 80px 30px 40px;
+    display: flex;
+    align-items: flex-end;
+    min-height: 400px;
+    border: 1px solid var(--border);
+    transition: border-color 0.3s;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 80%;
+    background: linear-gradient(to bottom, transparent 0%, var(--body-overlay) 100%);
+    z-index: 1;
+    pointer-events: none;
+    transition: background 0.3s;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 25px;
+    align-items: flex-end;
+    width: 100%;
+  }
+
+  .hero-poster {
+    width: 140px;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.1);
+    flex-shrink: 0;
+  }
+
+  .hero-text h1 {
+    font-size: 2.5em;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    line-height: 1.1;
+    color: #fff;
+  }
+  .hero-text .tagline {
+    color: var(--hero-tagline);
+    font-size: 1em;
+    text-shadow: 0 1px 5px rgba(0,0,0,0.8);
+    transition: color 0.3s;
+  }
+
+  /* --- КНОПКА СМЕНЫ ТЕМЫ --- */
+  #theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9em;
+    z-index: 3;
+    backdrop-filter: blur(5px);
+    transition: all 0.2s;
+  }
+  #theme-toggle:hover { background: rgba(0, 0, 0, 0.8); }
+  body.light-theme #theme-toggle {
+    background: rgba(255, 255, 255, 0.8);
+    color: #000;
+    border-color: rgba(0, 0, 0, 0.1);
+  }
+
+  /* --- ИНФО О ФИЛЬМЕ --- */
+  .info {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 30px 0;
+    border: 1px solid var(--border);
+    transition: background-color 0.3s, border-color 0.3s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .info h2 { margin-bottom: 12px; color: var(--text); font-size: 1.3em; }
+  .info p { color: var(--text); margin-bottom: 15px; }
+  .info .meta-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .info .meta { color: var(--text-muted); font-size: 0.9em; margin: 0; }
+
+  /* --- БЛОК АКТЕРОВ --- */
+  .cast { margin: 30px 0; }
+  .cast h2 { margin-bottom: 16px; color: var(--text); text-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+  .cast-scroll {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: thin;
+  }
+  .cast-item {
+    flex: 0 0 110px;
+    text-align: center;
+  }
+  .cast-item img {
+    width: 100px; height: 100px; border-radius: 50%;
+    object-fit: cover; border: 2px solid var(--border); background-color: #333;
+  }
+  .cast-item p {
+    font-size: 0.85em; color: var(--text-muted); margin-top: 8px; line-height: 1.2;
+  }
+
+  /* --- ПЛЕЕР --- */
+  .player-section { margin: 30px 0; }
+  
+  .player-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+  .player-tab {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.2s;
+  }
+  .player-tab:hover { color: var(--text); }
+  .player-tab.active {
+    background: #e50914;
+    color: #fff;
+    border-color: #e50914;
+  }
+
+  .player-wrap {
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    aspect-ratio: 16 / 9;
+    position: relative;
+  }
+  .player-wrap video, .player-wrap iframe {
+    width: 100%; height: 100%; border: 0; display: block; object-fit: contain;
+  }
+
+  /* --- СТАТИСТИКА ОТЗЫВОВ --- */
+  .rating-stats {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 600px) {
+    .rating-stats { flex-direction: column; gap: 20px; }
+  }
+  
+  .average-rating {
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .average-rating .big-score {
+    font-size: 3.5em;
+    font-weight: bold;
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+  .average-rating .big-stars {
+    color: var(--star-color);
+    font-size: 1.5em;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+  }
+  .average-rating .total-count {
+    color: var(--text-muted);
+    font-size: 0.9em;
+  }
+
+  .bars-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 250px;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9em;
+    color: var(--text-muted);
+  }
+  .bar-label {
+    width: 60px;
+    text-align: right;
+  }
+  .bar-track {
+    flex-grow: 1;
+    background: var(--input-bg);
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--star-color);
+    width: 0%;
+    transition: width 0.5s ease-out;
+  }
+  .bar-count {
+    width: 30px;
+    text-align: left;
+  }
+
+  /* --- ОТЗЫВЫ --- */
+  .reviews { margin: 30px 0; }
+  .reviews-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .reviews h2 { color: var(--text); text-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+
+  .sort-controls {
+    display: flex;
+    gap: 10px;
+    background: var(--card-bg);
+    padding: 5px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .sort-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: all 0.2s;
+  }
+  .sort-btn:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+  .sort-btn.active { background: #e50914; color: #fff; }
+
+  .review-form {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    transition: background-color 0.3s, border-color 0.3s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .review-form label { display: block; margin-bottom: 6px; font-size: 0.9em; color: var(--text-muted); }
+  .review-form input, .review-form textarea, .review-form select {
+    width: 100%; padding: 10px 12px; margin-bottom: 14px;
+    background: var(--input-bg); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text); font-family: inherit; font-size: 0.95em;
+    transition: background-color 0.3s, border-color 0.3s;
+  }
+  .review-form textarea { resize: vertical; min-height: 90px; }
+  .review-form button {
+    background: #e50914; color: #fff; border: none; padding: 12px 28px;
+    border-radius: 8px; font-size: 1em; cursor: pointer; transition: background 0.2s;
+  }
+  .review-form button:hover { background: #b8070f; }
+  .review-form button:disabled { background: #666; cursor: not-allowed; }
+
+  .review-item {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-left: 3px solid #e50914;
+    border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    transition: background-color 0.3s, border-color 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  .review-item .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .review-item .name { font-weight: 600; color: var(--text); }
+  .review-item .stars { color: var(--star-color); letter-spacing: 1px; }
+  .review-item .text { color: var(--text); font-size: 0.95em; margin-bottom: 8px; }
+  
+  .review-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  .review-item .date { color: var(--text-muted); font-size: 0.8em; }
+
+  .review-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+  .reaction-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s;
+  }
+  .reaction-btn:hover { color: var(--text); }
+  .reaction-btn.liked { color: #4caf50; }
+  .reaction-btn.disliked { color: #f44336; }
+  
+  .edit-controls {
+    display: flex;
+    gap: 10px;
+  }
+  .edit-btn {
+    background: none; border: none; color: #e50914; cursor: pointer; font-size: 0.85em;
+  }
+  .edit-btn:hover { text-decoration: underline; }
+
+  .empty { color: var(--text-muted); font-style: italic; }
+
+  /* --- ПОДВАЛ --- */
+  footer {
+    text-align: center; padding: 30px 20px; color: var(--text-muted);
+    font-size: 0.85em; border-top: 1px solid var(--border); margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="hero">
+    <button id="theme-toggle">☾/☼</button>
+    <div class="hero-content">
+      <img src="poster.jpg" alt="Постер фильма" class="hero-poster">
+      <div class="hero-text">
+        <h1>Бойцовский клуб (1999)</h1>
+        <div class="tagline">эксклюзив от HueDUB</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="info">
+    <h2>О фильме</h2>
+    <p>
+      Фильм «Бойцовский клуб» повествует о молодом офисном служащем, уставшем от однообразной жизни. Его мучает бессонница, из‑за которой он порой перестает отличать явь от сна. Единственной отдушиной для него становятся каталоги мебели и попытки заполнить пустоту покупками. Возвращаясь из командировки, он знакомится в самолете с Тайлером Дерденом — харизматичным продавцом мыла с радикальными взглядами. Тайлер презирает самоусовершенствование и предпочитает разрушать привычные рамки. Поддавшись его влиянию, герой начинает жить по принципу саморазрушения. После случайной драки в баре они создают Бойцовский клуб, где люди могут выплеснуть агрессию. Клуб быстро набирает популярность, но затем Тайлер внезапно исчезает, а вокруг начинают происходить опасные акты вандализма. Герой пытается остановить хаос и отправляется на поиски Тайлера.
+    </p>
+    
+    <div class="meta-block">
+      <p class="meta">Год: 1999</p>
+      <p class="meta">Жанр: триллер/пугалки</p>
+      <p class="meta">Режиссёр и монтажер: Кирилл Бебебе</p>
+      <p class="meta">Длительность: 2 ч 19 мин (достаточно)</p>
+      <p class="meta">Озвучка: HueDUB</p>
+      <p class="meta">Язык оригинала: английский</p>
+    </div>
+  </section>
+
+  <section class="cast">
+    <h2>В главных ролях:</h2>
+    <div class="cast-scroll">
+      <div class="cast-item"><img src="actors/actor1.jpg" alt="Кирилл Беляев"><p>Кирилл Беляев (Рассказчик)</p></div>
+      <div class="cast-item"><img src="actors/actor2.jpg" alt="Артем Давыдов"><p>Артем Давыдов (Тайлер)</p></div>
+      <div class="cast-item"><img src="actors/actor3.jpg" alt="Рита"><p>Рита фамилия (Марла сингер)</p></div>
+      <div class="cast-item"><img src="actors/actor4.jpg" alt="Михаил Буйлин"><p>Михаил Буйлин (Роберт Полсон)</p></div>
+      <div class="cast-item"><img src="actors/actor5.jpg" alt="Михаил Тархов"><p>Михаил Тархов (Ричард Чеслер)</p></div>
+      <div class="cast-item"><img src="actors/actor6.jpg" alt="Механик"><p>(Механик)</p></div>
+      <div class="cast-item"><img src="actors/actor7.jpg" alt="Энджел Фейс"><p>(Энджел Фейс)</p></div>
+      <div class="cast-item"><img src="actors/actor8.jpg" alt="Рикки"><p>(Рикки)</p></div>
+      <div class="cast-item"><img src="actors/actor9.jpg" alt="И другие"><p>И другие</p></div>
+    </div>
+  </section>
+
+  <section class="player-section">
+    <div class="player-tabs">
+      <button class="player-tab active" data-target="player-video">Плеер</button>
+      <button class="player-tab" data-target="player-trailer">Трейлер</button>
+    </div>
+    
+    <div id="player-video-block">
+      <div class="player-wrap">
+        <!-- СЮДА ВСТАВЬ IFRAME КОД ОСНОВНОГО ФИЛЬМА С РУТУБА -->
+        <iframe src="https://rutube.ru/video/private/7f8a208cbc4f6858e1521e1e83e512fc/?p=0E3FD4-5yHDmnf_rUgFLrw" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div id="player-trailer-block" style="display: none;">
+      <div class="player-wrap">
+        <!-- СЮДА ВСТАВЬ IFRAME КОД ТРЕЙЛЕРА С РУТУБА -->
+        <iframe src="https://rutube.ru/video/private/7f8a208cbc4f6858e1521e1e83e512fc/?p=0E3FD4-5yHDmnf_rUgFLrw" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews">
+    
+    <div class="rating-stats" id="ratingStats">
+      <div class="average-rating">
+        <div class="big-score" id="avgScore">0.0</div>
+        <div class="big-stars" id="avgStars">☆☆☆☆☆</div>
+        <div class="total-count" id="totalCount">0 отзывов</div>
+      </div>
+      <div class="bars-container">
+        <div class="bar-row">
+          <div class="bar-label">5 звёзд</div>
+          <div class="bar-track"><div class="bar-fill" id="bar5"></div></div>
+          <div class="bar-count" id="count5">0</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">4 звезды</div>
+          <div class="bar-track"><div class="bar-fill" id="bar4"></div></div>
+          <div class="bar-count" id="count4">0</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">3 звезды</div>
+          <div class="bar-track"><div class="bar-fill" id="bar3"></div></div>
+          <div class="bar-count" id="count3">0</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">2 звезды</div>
+          <div class="bar-track"><div class="bar-fill" id="bar2"></div></div>
+          <div class="bar-count" id="count2">0</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">1 звезда</div>
+          <div class="bar-track"><div class="bar-fill" id="bar1"></div></div>
+          <div class="bar-count" id="count1">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-header">
+      <h2>Отзывы и оценки</h2>
+      <div class="sort-controls">
+        <button class="sort-btn active" data-sort="new">Самые новые</button>
+        <button class="sort-btn" data-sort="old">Самые старые</button>
+        <button class="sort-btn" data-sort="popular">Популярные</button>
+      </div>
+    </div>
+
+    <form class="review-form" id="reviewForm">
+      <input type="hidden" id="editId">
+      
+      <label for="name">Ваше имя</label>
+      <input type="text" id="name" required placeholder="Как вас зовут?">
+
+      <label for="rating">Оценка</label>
+      <select id="rating" required>
+        <option value="">Выберите оценку</option>
+        <option value="5">★★★★★ — Отлично</option>
+        <option value="4">★★★★☆ — Хорошо</option>
+        <option value="3">★★★☆☆ — Нормально</option>
+        <option value="2">★★☆☆☆ — Слабо</option>
+        <option value="1">★☆☆☆☆ — Плохо</option>
+      </select>
+
+      <label for="text">Отзыв</label>
+      <textarea id="text" required placeholder="Поделитесь впечатлениями о фильме и озвучке..."></textarea>
+
+      <button type="submit" id="submitBtn">Отправить отзыв</button>
+      <button type="button" id="cancelEditBtn" style="display: none; background: #555; margin-left: 10px;">Отменить</button>
+    </form>
+
+    <div id="reviewsList">
+      <p class="empty">Загрузка отзывов...</p>
+    </div>
+  </section>
+
+  <footer>© 2026 · Сделано с кайфом или под :)</footer>
+
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, getDocs, query, serverTimestamp, doc, updateDoc, deleteDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC4zWPr9kbVh4s5167jZIhi4cdqT04hu0Y",
+    authDomain: "hueclub-7c930.firebaseapp.com",
+    projectId: "hueclub-7c930",
+    storageBucket: "hueclub-7c930.firebasestorage.app",
+    messagingSenderId: "238109692641",
+    appId: "1:238109692641:web:499c28912f3702194a9da0"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const reviewsCollection = collection(db, "reviews");
+
+  // --- СМЕНА ТЕМЫ ---
+  const themeBtn = document.getElementById('theme-toggle');
+  if (localStorage.getItem('theme') === 'light') {
+    document.body.classList.add('light-theme');
+  }
+  themeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('light-theme');
+    if (document.body.classList.contains('light-theme')) {
+      localStorage.setItem('theme', 'light');
+    } else {
+      localStorage.setItem('theme', 'dark');
+    }
+  });
+
+  // --- ВКЛАДКИ ПЛЕЕРА ---
+  const tabs = document.querySelectorAll('.player-tab');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      
+      document.getElementById('player-video-block').style.display = 'none';
+      document.getElementById('player-trailer-block').style.display = 'none';
+      
+      const targetId = tab.getAttribute('data-target');
+      document.getElementById(targetId + '-block').style.display = 'block';
+    });
+  });
+
+  // --- СОРТИРОВКА ---
+  let currentSort = 'new';
+  let allReviewsData = [];
+  
+  document.querySelectorAll('.sort-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentSort = btn.getAttribute('data-sort');
+      renderReviews();
+    });
+  });
+
+  // --- ЗАГРУЗКА И РЕНДЕР ---
+  async function loadReviews() {
+    const list = document.getElementById('reviewsList');
+    try {
+      const q = query(reviewsCollection);
+      const querySnapshot = await getDocs(q);
+      
+      allReviewsData = [];
+      querySnapshot.forEach((doc) => {
+        const data = doc.data();
+        allReviewsData.push({ id: doc.id, ...data });
+      });
+
+      updateStats();
+      renderReviews();
+
+    } catch (e) {
+      console.error("Ошибка загрузки: ", e);
+      list.innerHTML = '<p class="empty">Не удалось загрузить отзывы.</p>';
+    }
+  }
+
+  function updateStats() {
+    const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+    let totalRating = 0;
+    const totalReviews = allReviewsData.length;
+
+    allReviewsData.forEach(r => {
+      const rate = parseInt(r.rating, 10);
+      if (counts[rate] !== undefined) {
+        counts[rate]++;
+        totalRating += rate;
+      }
+    });
+
+    const avg = totalReviews > 0 ? (totalRating / totalReviews).toFixed(1) : "0.0";
+    
+    document.getElementById('avgScore').textContent = avg;
+    document.getElementById('totalCount').textContent = `${totalReviews} ${getNoun(totalReviews, 'отзыв', 'отзыва', 'отзывов')}`;
+    
+    const avgStarsStr = getStarsString(parseFloat(avg));
+    document.getElementById('avgStars').textContent = avgStarsStr;
+
+    for (let i = 1; i <= 5; i++) {
+      const count = counts[i];
+      document.getElementById(`count${i}`).textContent = count;
+      const percent = totalReviews > 0 ? (count / totalReviews) * 100 : 0;
+      document.getElementById(`bar${i}`).style.width = `${percent}%`;
+    }
+  }
+
+  function getNoun(number, one, two, five) {
+    let n = Math.abs(number);
+    n %= 100;
+    if (n >= 5 && n <= 20) return five;
+    n %= 10;
+    if (n === 1) return one;
+    if (n >= 2 && n <= 4) return two;
+    return five;
+  }
+
+  function getStarsString(rating) {
+    const fullStars = Math.floor(rating);
+    const halfStar = rating % 1 >= 0.5;
+    let str = '★'.repeat(fullStars);
+    if (halfStar) str += '★';
+    return str.padEnd(5, '☆');
+  }
+
+  function renderReviews() {
+    const list = document.getElementById('reviewsList');
+    if (allReviewsData.length === 0) {
+      list.innerHTML = '<p class="empty">Пока нет отзывов. Будьте первым!</p>';
+      return;
+    }
+
+    let sorted = [...allReviewsData];
+    if (currentSort === 'new') {
+      sorted.sort((a, b) => (b.timestamp?.toMillis() || 0) - (a.timestamp?.toMillis() || 0));
+    } else if (currentSort === 'old') {
+      sorted.sort((a, b) => (a.timestamp?.toMillis() || 0) - (b.timestamp?.toMillis() || 0));
+    } else if (currentSort === 'popular') {
+      sorted.sort((a, b) => {
+        const aLikes = (a.likes || []).length - (a.dislikes || []).length;
+        const bLikes = (b.likes || []).length - (b.dislikes || []).length;
+        return bLikes - aLikes;
+      });
+    }
+
+    const currentUserName = localStorage.getItem('userName') || '';
+
+    let html = '';
+    sorted.forEach(r => {
+      const dateStr = r.timestamp ? r.timestamp.toDate().toLocaleString('ru-RU') : 'Только что';
+      const likesCount = (r.likes || []).length;
+      const dislikesCount = (r.dislikes || []).length;
+      
+      const isLiked = (r.likes || []).includes(currentUserName) ? 'liked' : '';
+      const isDisliked = (r.dislikes || []).includes(currentUserName) ? 'disliked' : '';
+      
+      const isOwner = r.name === currentUserName;
+
+      html += `
+        <div class="review-item">
+          <div class="head">
+            <span class="name">${escapeHtml(r.name)}</span>
+            <span class="stars">${stars(r.rating)}</span>
+          </div>
+          <div class="text">${escapeHtml(r.text).replace(/\n/g, '<br>')}</div>
+          
+          <div class="review-footer">
+            <div class="date">${dateStr}</div>
+            <div class="review-actions">
+              <button class="reaction-btn like-btn ${isLiked}" data-id="${r.id}" data-type="like">
+                👍 <span>${likesCount}</span>
+              </button>
+              <button class="reaction-btn dislike-btn ${isDisliked}" data-id="${r.id}" data-type="dislike">
+                👎 <span>${dislikesCount}</span>
+              </button>
+            </div>
+          </div>
+          
+          ${isOwner ? `
+          <div class="edit-controls" style="margin-top: 10px;">
+            <button class="edit-btn edit-btn-trigger" data-id="${r.id}">Редактировать</button>
+            <button class="edit-btn delete-btn" data-id="${r.id}">Удалить</button>
+          </div>
+          ` : ''}
+        </div>
+      `;
+    });
+    list.innerHTML = html;
+
+    attachReactionHandlers();
+    attachEditHandlers();
+  }
+
+  function attachReactionHandlers() {
+    document.querySelectorAll('.like-btn, .dislike-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        const id = btn.getAttribute('data-id');
+        const type = btn.getAttribute('data-type');
+        const userName = localStorage.getItem('userName');
+
+        if (!userName) {
+          alert("Пожалуйста, напишите отзыв сначала или укажите имя, чтобы лайкать.");
+          return;
+        }
+
+        const docRef = doc(db, "reviews", id);
+        const reviewData = allReviewsData.find(r => r.id === id);
+
+        if (type === 'like') {
+          if ((reviewData.likes || []).includes(userName)) {
+            await updateDoc(docRef, { likes: arrayRemove(userName) });
+          } else {
+            await updateDoc(docRef, { 
+              likes: arrayUnion(userName),
+              dislikes: arrayRemove(userName)
+            });
+          }
+        } else {
+           if ((reviewData.dislikes || []).includes(userName)) {
+            await updateDoc(docRef, { dislikes: arrayRemove(userName) });
+          } else {
+            await updateDoc(docRef, { 
+              dislikes: arrayUnion(userName),
+              likes: arrayRemove(userName)
+            });
+          }
+        }
+        
+        loadReviews(); 
+      });
+    });
+  }
+
+  function attachEditHandlers() {
+    document.querySelectorAll('.delete-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (confirm('Вы уверены, что хотите удалить свой отзыв?')) {
+          const id = btn.getAttribute('data-id');
+          await deleteDoc(doc(db, "reviews", id));
+          loadReviews();
+        }
+      });
+    });
+
+    document.querySelectorAll('.edit-btn-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-id');
+        const review = allReviewsData.find(r => r.id === id);
+        if (review) {
+          document.getElementById('editId').value = id;
+          document.getElementById('name').value = review.name;
+          document.getElementById('rating').value = review.rating;
+          document.getElementById('text').value = review.text;
+          
+          document.getElementById('submitBtn').textContent = "Сохранить изменения";
+          document.getElementById('cancelEditBtn').style.display = "inline-block";
+          
+          document.getElementById('reviewForm').scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  }
+
+  document.getElementById('cancelEditBtn').addEventListener('click', () => {
+    document.getElementById('reviewForm').reset();
+    document.getElementById('editId').value = '';
+    document.getElementById('submitBtn').textContent = "Отправить отзыв";
+    document.getElementById('cancelEditBtn').style.display = "none";
+  });
+
+  document.getElementById('reviewForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const submitBtn = document.getElementById('submitBtn');
+    const name = document.getElementById('name').value.trim();
+    const rating = document.getElementById('rating').value;
+    const text = document.getElementById('text').value.trim();
+    const editId = document.getElementById('editId').value;
+
+    if (!name || !rating || !text) return;
+
+    localStorage.setItem('userName', name); 
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Отправка...";
+
+    try {
+      if (editId) {
+        await updateDoc(doc(db, "reviews", editId), {
+          name: name,
+          rating: rating,
+          text: text
+        });
+      } else {
+        await addDoc(reviewsCollection, {
+          name: name,
+          rating: rating,
+          text: text,
+          timestamp: serverTimestamp(),
+          likes: [],
+          dislikes: []
+        });
+      }
+      
+      e.target.reset();
+      document.getElementById('cancelEditBtn').click();
+      loadReviews();
+    } catch (error) {
+      console.error("Ошибка отправки: ", error);
+      alert("Не удалось отправить отзыв. Попробуйте позже.");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = editId ? "Сохранить изменения" : "Отправить отзыв";
+    }
+  });
+
+  function stars(rating) {
+    const r = parseInt(rating, 10);
+    return '★'.repeat(r) + '☆'.repeat(5 - r);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  loadReviews();
+</script>
+
+</body>
+</html>
